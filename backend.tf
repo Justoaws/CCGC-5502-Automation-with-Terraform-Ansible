@@ -5,5 +5,6 @@ terraform {
     container_name       = "tfstate"
     key                  = "ccgc5502.tfstate"
     use_azuread_auth     = true
+    use_cli              = true
   }
 }

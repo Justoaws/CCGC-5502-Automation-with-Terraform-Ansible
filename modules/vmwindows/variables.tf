@@ -40,3 +40,36 @@ variable "vm_size" {
   type        = string
   default     = "Standard_D2as_v7"
 }
+
+
+variable "vm_name" {
+  description = "Windows virtual machine name"
+  type        = string
+  default     = "9410-windows-vm"
+}
+
+
+variable "computer_name" {
+  description = "Windows computer hostname"
+  type        = string
+  default     = "9410-WINVM"
+}
+
+
+variable "os_disk_size_gb" {
+  description = "Windows operating system disk size in GB"
+  type        = number
+  default     = 127
+}
+
+variable "os_disk_caching" {
+  description = "Windows OS disk caching mode"
+  type        = string
+  default     = "ReadWrite"
+}
+
+variable "os_disk_storage_account_type" {
+  description = "Windows OS disk storage account type"
+  type        = string
+  default     = "Standard_LRS"
+}

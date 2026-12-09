@@ -41,8 +41,8 @@ resource "azurerm_network_interface" "windows" {
 
 resource "azurerm_windows_virtual_machine" "windows" {
   count               = 1
-  name                = "9410-windows-vm"
-  computer_name       = "9410-WINVM"
+  name                = var.vm_name
+  computer_name       = var.computer_name
   location            = var.location
   resource_group_name = var.resource_group_name
   size                = var.vm_size
@@ -57,10 +57,10 @@ resource "azurerm_windows_virtual_machine" "windows" {
   ]
 
   os_disk {
-    name                 = "9410-windows-vm-osdisk"
-    caching              = "ReadWrite"
-    storage_account_type = "Standard_LRS"
-    disk_size_gb         = 127
+    name                 = "${var.vm_name}-osdisk"
+    caching              = var.os_disk_caching
+    storage_account_type = var.os_disk_storage_account_type
+    disk_size_gb         = var.os_disk_size_gb
   }
 
   source_image_reference {
