@@ -1,18 +1,18 @@
 resource "azurerm_postgresql_flexible_server" "this" {
-  name                = "9410-pg-n10039410"
+  name                = var.server_name
   resource_group_name = var.resource_group_name
   location            = var.location
-  zone                = "3"
+  zone                = var.zone
 
-  version                = "16"
+  version                = var.postgres_version
   administrator_login    = var.administrator_login
   administrator_password = var.administrator_password
 
-  storage_mb   = 32768
-  storage_tier = "P4"
+  storage_mb   = var.storage_mb
+  storage_tier = var.storage_tier
 
-  sku_name                      = "B_Standard_B1ms"
-  backup_retention_days         = 7
+  sku_name                      = var.sku_name
+  backup_retention_days         = var.backup_retention_days
   geo_redundant_backup_enabled  = false
   public_network_access_enabled = true
 

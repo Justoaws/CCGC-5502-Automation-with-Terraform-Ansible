@@ -60,3 +60,22 @@ variable "vm_zones" {
     "9410-linux-vm3" = "3"
   }
 }
+
+
+variable "os_disk_size_gb" {
+  description = "Linux operating system disk size in GB"
+  type        = number
+  default     = 32
+}
+
+variable "os_disk_caching" {
+  description = "Linux OS disk caching mode"
+  type        = string
+  default     = "ReadWrite"
+}
+
+variable "os_disk_storage_account_type" {
+  description = "Linux OS disk storage account type"
+  type        = string
+  default     = "Standard_LRS"
+}

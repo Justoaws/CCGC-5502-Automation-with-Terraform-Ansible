@@ -51,9 +51,9 @@ resource "azurerm_linux_virtual_machine" "linux" {
 
   os_disk {
     name                 = "${each.value}-osdisk"
-    caching              = "ReadWrite"
-    storage_account_type = "Standard_LRS"
-    disk_size_gb         = 32
+    caching              = var.os_disk_caching
+    storage_account_type = var.os_disk_storage_account_type
+    disk_size_gb         = var.os_disk_size_gb
   }
 
   source_image_reference {

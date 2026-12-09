@@ -1,17 +1,17 @@
 resource "azurerm_log_analytics_workspace" "this" {
-  name                = "9410-humber-law"
+  name                = var.workspace_name
   location            = var.location
   resource_group_name = var.resource_group_name
-  sku                 = "PerGB2018"
-  retention_in_days   = 30
+  sku                 = var.workspace_sku
+  retention_in_days   = var.workspace_retention_days
   tags                = var.tags
 }
 
 resource "azurerm_recovery_services_vault" "this" {
-  name                = "humber-9410-rsv"
+  name                = var.recovery_vault_name
   location            = var.location
   resource_group_name = var.resource_group_name
-  sku                 = "Standard"
+  sku                 = var.recovery_vault_sku
   tags                = var.tags
 }
 
@@ -19,8 +19,8 @@ resource "azurerm_storage_account" "this" {
   name                     = var.storage_account_name
   resource_group_name      = var.resource_group_name
   location                 = var.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  min_tls_version          = "TLS1_2"
+  account_tier             = var.storage_account_tier
+  account_replication_type = var.storage_replication_type
+  min_tls_version          = var.min_tls_version
   tags                     = var.tags
 }

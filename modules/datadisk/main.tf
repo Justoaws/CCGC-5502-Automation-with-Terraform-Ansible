@@ -10,12 +10,12 @@ locals {
 resource "azurerm_managed_disk" "data" {
   for_each = local.vm_ids
 
-  name                 = "9410-${trimprefix(each.key, "9410-")}-data-disk"
+  name                 = "${var.name_prefix}${trimprefix(each.key, "9410-")}-data-disk"
   location             = var.location
   zone                 = each.key == "windows" ? null : var.linux_vm_zones[each.key]
   resource_group_name  = var.resource_group_name
-  storage_account_type = "Standard_LRS"
-  create_option        = "Empty"
+  storage_account_type = var.storage_account_type
+  create_option        = var.create_option
   disk_size_gb         = var.disk_size_gb
 
   tags = var.tags
@@ -26,6 +26,6 @@ resource "azurerm_virtual_machine_data_disk_attachment" "data" {
 
   managed_disk_id    = azurerm_managed_disk.data[each.key].id
   virtual_machine_id = each.value
-  lun                = 0
-  caching            = "ReadWrite"
+  lun                = var.lun
+  caching            = var.caching
 }

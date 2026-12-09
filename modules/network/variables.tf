@@ -44,3 +44,14 @@ variable "admin_source_address_prefix" {
   description = "Public IPv4 address allowed to access management ports"
   type        = string
 }
+
+
+variable "security_rules" {
+  description = "Inbound network security rules"
+  type = map(object({
+    name                   = string
+    priority               = number
+    destination_port_range = string
+    source_address_prefix  = string
+  }))
+}

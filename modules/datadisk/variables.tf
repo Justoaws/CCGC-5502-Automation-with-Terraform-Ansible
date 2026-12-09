@@ -34,3 +34,33 @@ variable "linux_vm_zones" {
   description = "Availability zones assigned to Linux virtual machines"
   type        = map(string)
 }
+
+
+variable "storage_account_type" {
+  description = "Managed disk storage account type"
+  type        = string
+}
+
+
+variable "create_option" {
+  description = "Managed disk creation option"
+  type        = string
+}
+
+
+variable "lun" {
+  description = "Data disk logical unit number"
+  type        = number
+}
+
+
+variable "caching" {
+  description = "Data disk caching mode"
+  type        = string
+}
+
+
+variable "name_prefix" {
+  description = "Managed data disk name prefix"
+  type        = string
+}
