@@ -1,0 +1,22 @@
+---
+- name: Install Apache web server
+  ansible.builtin.apt:
+    name: apache2
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Deploy VM-specific web page
+  ansible.builtin.template:
+    src: "{{ playbook_dir }}/files/{{ inventory_hostname }}.html"
+    dest: /var/www/html/index.html
+    owner: root
+    group: root
+    mode: "0444"
+  notify: Restart Apache
+
+- name: Ensure Apache is enabled and running
+  ansible.builtin.service:
+    name: apache2
+    state: started
+    enabled: true

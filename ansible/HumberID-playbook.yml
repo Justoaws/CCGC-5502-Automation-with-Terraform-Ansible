@@ -1,0 +1,11 @@
+---
+- name: CCGC 5502 - Configure all Linux servers
+  hosts: linux
+  become: true
+  gather_facts: true
+
+  roles:
+    - user-9410
+    - profile-9410
+    - datadisk-9410
+    - webserver-9410

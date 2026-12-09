@@ -1,0 +1,56 @@
+---
+- name: Create cloudadmins group
+  ansible.builtin.group:
+    name: cloudadmins
+    state: present
+
+- name: Create wheel group
+  ansible.builtin.group:
+    name: wheel
+    state: present
+
+- name: Create required users and SSH keys
+  ansible.builtin.user:
+    name: "{{ item }}"
+    state: present
+    create_home: true
+    groups:
+      - cloudadmins
+      - wheel
+    append: true
+    generate_ssh_key: true
+    ssh_key_type: rsa
+    ssh_key_bits: 4096
+    ssh_key_file: .ssh/id_rsa
+    ssh_key_passphrase: ""
+  loop:
+    - user100
+    - user200
+    - user300
+
+- name: Read user100 public SSH key
+  ansible.builtin.slurp:
+    src: /home/user100/.ssh/id_rsa.pub
+  register: user100_public_key
+
+- name: Authorize user100 SSH key
+  ansible.posix.authorized_key:
+    user: user100
+    key: "{{ user100_public_key.content | b64decode }}"
+    state: present
+
+- name: Retrieve user100 private key from VM1
+  ansible.builtin.fetch:
+    src: /home/user100/.ssh/id_rsa
+    dest: "{{ playbook_dir }}/files/user100_id_rsa"
+    flat: true
+  when: inventory_hostname == 'vm1'
+
+- name: Set secure permissions on downloaded private key
+  ansible.builtin.file:
+    path: "{{ playbook_dir }}/files/user100_id_rsa"
+    state: file
+    mode: "0600"
+  delegate_to: localhost
+  become: false
+  when: inventory_hostname == 'vm1'

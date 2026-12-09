@@ -1,0 +1,9 @@
+---
+- name: Add required profile configuration
+  ansible.builtin.blockinfile:
+    path: /etc/profile
+    marker: "# {mark} ANSIBLE CCGC5502 PROFILE CONFIGURATION"
+    block: |
+      #Test block added by Ansible……n10039410
+      export TMOUT=1500
+    state: present
